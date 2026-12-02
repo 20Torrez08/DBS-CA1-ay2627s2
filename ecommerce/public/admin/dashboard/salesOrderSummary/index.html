@@ -96,12 +96,12 @@
       </div>
 
       <!-- Filter Panel -->
-      <div class="filter-panel">
+      <form class="filter-panel" id="filterForm">
         <div class="filter-panel-header">
           <h2 class="filter-panel-title">
             <span>🔍</span> Filter &amp; Sort
           </h2>
-          <button class="btn-reset" onclick="resetFilters()">↺ Reset Filters</button>
+          <button class="btn-reset" type="button" onclick="resetFilters()">↺ Reset Filters</button>
         </div>
 
         <div class="filter-grid">
@@ -151,8 +151,11 @@
           <div class="filter-group">
             <label class="filter-label">Sort By</label>
             <select id="sortBy" class="filter-input">
-              <option value="order_date">Order Date (Latest First)</option>
-              <option value="total_amount">Total Amount (Highest First)</option>
+              <option value="order_date_desc">Order Date (Latest First)</option>
+              <option value="order_date_asc">Order Date (Oldest First)</option>
+              <option value="total_amount_desc">Total Order Amount (Highest First)</option>
+              <option value="total_amount_asc">Total Order Amount (Lowest First)</option>
+              <option value="quantity_desc">Quantity (Highest First)</option>
               <option value="customer_name">Customer Name (A–Z)</option>
               <option value="status">Status</option>
             </select>
@@ -183,11 +186,11 @@
 
         <!-- Search Button -->
         <div class="filter-actions">
-          <button class="btn-search" onclick="loadSummary()">
+          <button class="btn-search" type="submit">
             🔍 Search
           </button>
         </div>
-      </div>
+      </form>
 
       <!-- Message -->
       <div id="message" class="message hidden"></div>
